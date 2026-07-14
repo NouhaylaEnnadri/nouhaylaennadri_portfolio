@@ -14,17 +14,17 @@ PlantVillage and PlantDoc use unrelated folder-naming conventions (e.g. `Apple__
 
 ## Results
 
-| Split | Accuracy | Macro-F1 |
-| --- | ---: | ---: |
-| PlantVillage (in-distribution) | TBD | TBD |
-| PlantDoc (out-of-distribution) | TBD | TBD |
+| Split                          | Accuracy | Macro-F1 |
+| ------------------------------ | -------: | -------: |
+| PlantVillage (in-distribution) |      TBD |      TBD |
+| PlantDoc (out-of-distribution) |      TBD |      TBD |
 
 ## Figures
 
 - [figures/accuracy_comparison.png](figures/accuracy_comparison.png)
 - [figures/plantvillage_confusion_matrix.png](figures/plantvillage_confusion_matrix.png)
 - [figures/plantdoc_confusion_matrix.png](figures/plantdoc_confusion_matrix.png)
-- [figures/gradcam_*.png](figures/)
+- [figures/gradcam\_\*.png](figures/)
 
 ## Honest interpretation
 

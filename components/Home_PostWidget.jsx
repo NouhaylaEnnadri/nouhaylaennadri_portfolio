@@ -44,8 +44,8 @@ const Home_PostWidget = ({ category, slug }) => {
     fetchPosts();
   }, [slug, category]);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error loading posts: {error.message}</p>;
+  if (loading) return <p className="text-base-content/70">Loading...</p>;
+  if (error || posts.length === 0) return null;
 
   return (
     <div className="max-w-6xl mx-auto px-4 ">
@@ -90,9 +90,7 @@ const Home_PostWidget = ({ category, slug }) => {
               </div>
             </Link>
           ))
-        ) : (
-          <p>No posts available.</p>
-        )}
+        ) : null}
       </div>
     </div>
   );

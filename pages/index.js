@@ -1,11 +1,11 @@
 "use client";
 
-import { Experience, Footer, Skills, Home_PostWidget } from "@/components";
+import { Experience, Footer, Home_PostWidget, ResearchProjects, Skills } from "@/components";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { FaGithub, FaLinkedin, FaEnvelope, FaFilePdf } from "react-icons/fa";
+import { FaEnvelope, FaFilePdf, FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function AboutTerminal() {
   const [displayText, setDisplayText] = useState("");
@@ -16,7 +16,13 @@ export default function AboutTerminal() {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nouhayla-en-nadri-845778231/", icon: <FaLinkedin /> },
     { label: "GitHub", href: "https://github.com/NouhaylaEnnadri", icon: <FaGithub /> },
     { label: "Email", href: "mailto:nouhaylaennadri@gmail.com", icon: <FaEnvelope /> },
-    { label: "Resume", href: "/Nouhayla_EnNadri_CV.pdf", icon: <FaFilePdf /> }, // put your PDF in /public
+    { label: "Resume", href: "/EN-NADRI_NOUHAYLA_resume.pdf", icon: <FaFilePdf /> },
+  ];
+
+  const highlights = [
+    "Deep learning for genomic prediction",
+    "EEG/LFP sleep-state analysis",
+    "RAG and responsible medical AI",
   ];
 
   useEffect(() => {
@@ -28,27 +34,23 @@ export default function AboutTerminal() {
   }, [index]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-base-100 via-transparent to-base-300 text-base-content">
-      {/* HERO */}
-      <main className="px-4 sm:px-6 lg:px-12 py-12">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
-          {/* Left block: socials (icons only) + terminal */}
+    <div className="flex min-h-screen flex-col bg-gradient-to-b from-base-100 via-transparent to-base-300 text-base-content">
+      <main className="px-4 py-12 sm:px-6 lg:px-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-10 md:flex-row">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="w-full md:w-auto"
           >
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-mono mb-6">
+            <h1 className="mb-6 font-mono text-3xl font-bold sm:text-4xl md:text-5xl">
               <span className="text-secondary">&gt; </span>
-              <span className="bg-gradient-to-r text-secondary bg-clip-text">{displayText}</span>
+              <span className="bg-gradient-to-r bg-clip-text text-secondary">{displayText}</span>
               <span className="animate-pulse text-secondary">|</span>
             </h1>
 
-            {/* Socials on the LEFT (md+) / below on mobile */}
             <div className="flex flex-col md:flex-row md:items-stretch md:gap-4">
-              {/* Social icons column */}
-              <div className="order-2 md:order-1 mt-3 md:mt-0 md:self-stretch flex md:flex-col gap-3">
+              <div className="order-2 mt-3 flex gap-3 md:order-1 md:mt-0 md:flex-col md:self-stretch">
                 {socials.map((s) => (
                   <a
                     key={s.label}
@@ -56,7 +58,7 @@ export default function AboutTerminal() {
                     target={s.href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="inline-flex items-center justify-center p-2 rounded-lg border border-secondary/40 text-secondary hover:bg-secondary/10 hover:shadow transition"
+                    className="inline-flex items-center justify-center rounded-lg border border-secondary/40 p-2 text-secondary transition hover:bg-secondary/10 hover:shadow"
                     title={s.label}
                   >
                     <span className="text-lg">{s.icon}</span>
@@ -64,39 +66,48 @@ export default function AboutTerminal() {
                 ))}
               </div>
 
-              {/* Terminal */}
               <motion.div
                 whileHover={{ scale: 1.015 }}
-                className="order-1 md:order-2 bg-gray-800 rounded-md shadow-xl font-mono text-sm text-white overflow-hidden border border-white/10 transition-transform duration-300 md:max-w-xl"
+                className="order-1 overflow-hidden rounded-md border border-white/10 bg-gray-800 font-mono text-sm text-white shadow-xl transition-transform duration-300 md:order-2 md:max-w-xl"
               >
-                <div className="bg-gray-700 p-2 flex gap-1">
-                  <span className="w-3 h-3 bg-red-500 rounded-full" />
-                  <span className="w-3 h-3 bg-yellow-500 rounded-full" />
-                  <span className="w-3 h-3 bg-green-500 rounded-full" />
+                <div className="flex gap-1 bg-gray-700 p-2">
+                  <span className="h-3 w-3 rounded-full bg-red-500" />
+                  <span className="h-3 w-3 rounded-full bg-yellow-500" />
+                  <span className="h-3 w-3 rounded-full bg-green-500" />
                 </div>
-                <div className="p-4 space-y-3 leading-relaxed">
+                <div className="space-y-3 p-4 leading-relaxed">
                   <p>
-                    <span className="text-blue-400">&gt; Nouhayla.About</span>{" "}
-                    <span className="text-teal-400">Engineering student in Big Data Analytics & Machine Learning</span>
+                    <span className="text-blue-400">&gt; Nouhayla.about</span>{" "}
+                    <span className="text-teal-400">Big Data & AI Engineer - Deep Learning for Biological Data</span>
                   </p>
                   <p>
                     <span className="text-blue-400">&gt; Nouhayla.location</span>{" "}
-                    <span className="text-yellow-300">Montpellier, France 🇫🇷</span>
+                    <span className="text-yellow-300">Montpellier, France</span>
                   </p>
                   <p>
                     <span className="text-blue-400">&gt; status</span>{" "}
-                    <span className="text-green-400">Learning, building, exploring...</span>
+                    <span className="text-green-400">Building reproducible ML systems for high-dimensional biological data</span>
                   </p>
                   <p>
-                    <span className="text-blue-400">&gt; lookingFor</span>{" "}
-                    <span className="text-pink-400">Data Science / Machine Learning Internship (2025)</span>
+                    <span className="text-blue-400">&gt; currentFocus</span>{" "}
+                    <span className="text-pink-400">Genomics, neural signals, RAG, and explainable evaluation</span>
                   </p>
                 </div>
               </motion.div>
             </div>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3 md:max-w-xl">
+              {highlights.map((item) => (
+                <div
+                  key={item}
+                  className="border border-secondary/30 bg-base-200/70 px-3 py-2 text-xs font-medium text-base-content/90"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Right: Image */}
           <div className="hidden md:block">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8 }}>
               <Image
@@ -112,35 +123,39 @@ export default function AboutTerminal() {
         </div>
       </main>
 
-      {/* DIVIDER */}
-      <hr className="border-t border-white/10 mx-4 sm:mx-6 lg:mx-12" />
+      <hr className="mx-4 border-t border-white/10 sm:mx-6 lg:mx-12" />
 
-      {/* LATEST POSTS */}
-      <section className="px-4 sm:px-6 lg:px-12 py-12">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-4 py-12 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-6xl">
           <Home_PostWidget />
           <div className="mt-4">
-            <Link href="/posts" className="text-secondary font-medium hover:underline">
-              → View all posts
+            <Link href="/posts" className="font-medium text-secondary hover:underline">
+              View all posts
             </Link>
           </div>
         </div>
       </section>
 
-      <hr className="border-t border-white/10 mx-4 sm:mx-6 lg:mx-12" />
+      <hr className="mx-4 border-t border-white/10 sm:mx-6 lg:mx-12" />
 
-      {/* SKILLS */}
       <section className="px-4 sm:px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto">
+        <div className="mx-auto max-w-6xl">
+          <ResearchProjects />
+        </div>
+      </section>
+
+      <hr className="mx-4 border-t border-white/10 sm:mx-6 lg:mx-12" />
+
+      <section className="px-4 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-6xl">
           <Skills />
         </div>
       </section>
 
-      <hr className="border-t border-white/10 mx-4 sm:mx-6 lg:mx-12" />
+      <hr className="mx-4 border-t border-white/10 sm:mx-6 lg:mx-12" />
 
-      {/* EXPERIENCE */}
       <section className="px-4 sm:px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto">
+        <div className="mx-auto max-w-6xl">
           <Experience />
         </div>
       </section>

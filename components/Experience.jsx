@@ -2,80 +2,84 @@
 
 const experiences = [
   {
-    title: "Data & Impact Analyst (Volunteer) • International Nonprofit",
-    date: "JAN 2025 – Present • Remote",
+    title: "Deep Learning Research Intern - CIRAD, UMR AGAP Institut",
+    date: "FEB 2026 - AUG 2026 - Montpellier, France",
     description:
-      "Built a scalable Impact Tracker to centralize KPIs across initiatives and improve reporting cadence.",
+      "Working on genomic prediction of oil palm yield from high-dimensional SNP marker data, with MLP and chromosome-aware Transformer models for cross-population genotype-to-phenotype regression.",
+    skills: ["PyTorch", "Transformers", "Optuna", "SLURM", "Genomic Prediction"],
+  },
+  {
+    title: "Student Researcher - Donders Institute for Brain, Cognition and Behaviour",
+    date: "OCT 2025 - JAN 2026 - Nijmegen, Netherlands",
+    description:
+      "Built an ML pipeline for EEG/LFP sleep-state analysis, from preprocessing and artifact handling to 1D-CNN classification, clustering, and visualization prototypes.",
+    skills: ["Signal Processing", "1D-CNN", "HDBSCAN", "UMAP", "Streamlit"],
+  },
+  {
+    title: "Data & Impact Analyst (Volunteer) - Sopowerful Foundation",
+    date: "JAN 2025 - JUL 2025 - Remote",
+    description:
+      "Built an Impact Tracker consolidating KPIs from 33 projects across health, education and water access, with automated dashboards for production monitoring and SDG alignment.",
     skills: ["Power BI", "Power Apps", "Excel", "KPI Design", "Data Modeling"],
   },
   {
-    title: "Junior Consultant in Web & Mobile • Euromed Junior Enterprise",
-    date: "NOV 2023 – NOV 2024 • Fès, Morocco",
+    title: "Junior Consultant in Web & Mobile - Euromed Junior Enterprise",
+    date: "NOV 2023 - NOV 2024 - Fez, Morocco",
     description:
       "Delivered client solutions and internal modules; led the company website revamp to support marketing and streamline updates.",
-    skills: ["React", "Tailwind", "Node.js", "Client Communication","scrum"],
+    skills: ["React", "Tailwind", "Node.js", "Client Communication", "Scrum"],
   },
   {
-    title: "Software Engineer Intern • UEMF",
-    date: "JUN 2024 – AUG 2024 • Fès, Morocco",
+    title: "Software Engineer Intern - UEMF",
+    date: "JUN 2024 - AUG 2024 - Fez, Morocco",
     description:
       "Developed CREM platform website; integrated RESTful APIs and MariaDB; ensured responsive UI and reliable data flows.",
     skills: ["Django", "React", "MariaDB", "REST APIs", "Responsive Design"],
   },
   {
-    title: "BPM Developer • Triumph Group (Modis Maroc)",
-    date: "APR 2023 – MAY 2023 • Fès, Morocco",
+    title: "BPM Developer - Triumph Group (Modis Maroc)",
+    date: "APR 2023 - MAY 2023 - Fez, Morocco",
     description:
-      "Automated purchase-request validation with BonitaSoft BPM—process models, approvals, data inputs—improving traceability.",
+      "Automated purchase-request validation with BonitaSoft BPM, including process models, approvals and data inputs to improve traceability.",
     skills: ["BonitaSoft BPM", "SQL", "Workflow Design", "Process Modeling"],
-  },
-  {
-    title: "UX Designer • MONEN Technologies",
-    date: "JUN 2022 – JUL 2022 • Fès, Morocco",
-    description:
-      "Created user flows, low-fi wireframes and interactive mockups to support feature design and usability tests.",
-    skills: ["Balsamiq", "UX Research", "Wireframing"],
   },
 ];
 
 export default function Experience() {
   return (
     <section className="mx-auto px-6 py-20">
-      <h2 className="text-4xl font-bold text-secondary mb-16 relative">
-        My Experience
-        <span className="block w-20 h-1 bg-secondary mt-2 rounded" />
+      <h2 className="relative mb-16 text-4xl font-bold text-secondary">
+        Experience
+        <span className="mt-2 block h-1 w-20 rounded bg-secondary" />
       </h2>
 
-      <div className="flex flex-col relative border-l border-secondary/30 pl-6">
+      <div className="relative flex flex-col border-l border-secondary/30 pl-6">
         {experiences.map((item, idx) => (
-          <div key={idx} className="relative pl-8 pb-12">
-            {/* dot */}
+          <div key={item.title} className="relative pb-12 pl-8">
             <div className="absolute left-0 top-1.5">
-              <div className="h-4 w-4 bg-secondary rounded-full ring-4 ring-base-100" />
+              <div className="h-4 w-4 rounded-full bg-secondary ring-4 ring-base-100" />
             </div>
-            {/* line */}
             {idx !== experiences.length - 1 && (
-              <div className="absolute left-1.5 top-6 w-0.5 h-full bg-secondary/30 z-0" />
+              <div className="absolute left-1.5 top-6 z-0 h-full w-0.5 bg-secondary/30" />
             )}
 
-            <p className="text-sm text-base-content/60 font-semibold mb-1">
+            <p className="mb-1 text-sm font-semibold text-base-content/60">
               {item.date}
             </p>
-            <h3 className="text-lg sm:text-xl font-bold mb-2 text-base-content">
+            <h3 className="mb-2 text-lg font-bold text-base-content sm:text-xl">
               {item.title}
             </h3>
-            <p className="text-sm text-base-content/80 leading-relaxed mb-3">
+            <p className="mb-3 text-sm leading-relaxed text-base-content/80">
               {item.description}
             </p>
 
-            {/* skills / tags */}
             <div className="flex flex-wrap gap-2">
-              {item.skills?.map((s, i) => (
+              {item.skills.map((skill) => (
                 <span
-                  key={i}
-                  className="text-xs font-medium px-2.5 py-1 rounded-md border border-secondary/40 text-base-content/90"
+                  key={skill}
+                  className="rounded-md border border-secondary/40 px-2.5 py-1 text-xs font-medium text-base-content/90"
                 >
-                  #{s}
+                  #{skill}
                 </span>
               ))}
             </div>

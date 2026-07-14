@@ -2,7 +2,11 @@ import { request, gql } from "graphql-request";
 
 const graphqlAPI = process.env.NEXT_PUBLIC_GRAPHCMS_ENDPOINT;
 
+const hasGraphqlEndpoint = Boolean(graphqlAPI);
+
 export const getPosts = async () => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query MyQuery {
       postsConnection(orderBy: createdAt_DESC) {
@@ -44,6 +48,8 @@ export const getPosts = async () => {
 };
 
 export const getRecentPosts = async () => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query GetRecentPosts {
       postsConnection(orderBy: createdAt_DESC, first: 3) {
@@ -71,6 +77,8 @@ export const getRecentPosts = async () => {
 };
 
 export const getRelatedPosts = async (categories, slug) => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query GetSimilarPosts($slug: String!, $categories: [String!]) {
       posts(
@@ -99,6 +107,8 @@ export const getRelatedPosts = async (categories, slug) => {
 };
 
 export const getCategory = async () => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query GetCategory {
       categories {
@@ -113,6 +123,8 @@ export const getCategory = async () => {
 };
 
 export const getPostsDetails = async (slug) => {
+  if (!hasGraphqlEndpoint) return null;
+
   const query = gql`
     query GetPostsDetails($slug: String!) {
       post(where: { slug: $slug }) {
@@ -160,6 +172,8 @@ export const submitComment = async (obj) => {
 };
 
 export const getComments = async (slug) => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query GetPublishedComments($slug: String!) {
       comments(where: { post: { slug: $slug } }, stage: PUBLISHED) {
@@ -177,6 +191,8 @@ export const getComments = async (slug) => {
 
 
 export const getAllNotes = async () => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query MyQuery {
       note {
@@ -201,6 +217,8 @@ export const getAllNotes = async () => {
   return result.note;
 };
 export const getNoteCategories = async () => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query GetNoteCategories {
       noteCategories {
@@ -216,6 +234,8 @@ export const getNoteCategories = async () => {
 
 // Inside services.js
 export const getCategoryByPost = async (categorySlug) => {
+  if (!hasGraphqlEndpoint) return [];
+
   const query = gql`
     query MyQuery($slug: String!) {
       postsConnection(where: { category_some: { slug: $slug } }) {

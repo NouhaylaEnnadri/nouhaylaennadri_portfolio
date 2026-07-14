@@ -43,8 +43,8 @@
       fetchPosts();
     }, [slug, category]);
 
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p>Error loading posts: {error.message}</p>;
+    if (loading) return <p className="text-base-content/70">Loading...</p>;
+    if (error || posts.length === 0) return null;
 
     return (
       <div className="rounded-lg">
@@ -90,9 +90,7 @@
                 </Link>
               </li>
             ))
-          ) : (
-            <p>No posts available.</p>
-          )}
+          ) : null}
         </ul>
       </div>
     );

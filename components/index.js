@@ -18,3 +18,4 @@ export { default as MouseParticles } from "./MouseParticles";
 export { default as Experience } from "./Experience";
 export { default as Skills } from "./Skills";
 export { default as Home_PostWidget } from "./Home_PostWidget";
+export { default as ResearchProjects } from "./ResearchProjects";

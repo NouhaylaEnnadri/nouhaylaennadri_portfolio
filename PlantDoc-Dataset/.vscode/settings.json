@@ -1,0 +1,12 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "/^cd c:/Users/lenovo/nouhaylaennadri_portfolio/PlantDoc-Dataset ; git clone https://github\\.com/pratikkayal/PlantDoc-Dataset\\.git data/PlantDoc-Dataset$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^cd c:/Users/lenovo/nouhaylaennadri_portfolio/PlantDoc-Dataset ; C:/Users/lenovo/AppData/Local/Programs/Python/Python313/python\\.exe - <<'PY'\nimport os, urllib\\.request, ssl\nurl = 'https://codeload\\.github\\.com/pratikkayal/PlantDoc-Dataset/zip/refs/heads/master'\nout = 'plantdoc\\.zip'\ncontext = ssl\\._create_unverified_context\\(\\)\nurllib\\.request\\.urlretrieve\\(url, out, context=context\\)\nprint\\('downloaded', os\\.path\\.getsize\\(out\\)\\)\nPY$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}

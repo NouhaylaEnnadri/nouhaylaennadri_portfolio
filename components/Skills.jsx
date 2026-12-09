@@ -1,152 +1,79 @@
 "use client";
 
 import { useState } from "react";
-import { FaBrain, FaChartLine, FaCloud, FaCode, FaGithub, FaServer } from "react-icons/fa";
 
 const skillData = {
   ml: {
     title: "Machine Learning & Deep Learning",
-    description:
-      "Core modeling stack for regression, classification and high-dimensional biological data workflows.",
-    tools: [
-      "Python",
-      "PyTorch",
-      "Pandas",
-      "NumPy",
-      "scikit-learn",
-      "MLP",
-      "CNN",
-      "Transformers",
-      "Optuna",
-      "Cross-validation",
-      "Ensemble methods",
-      "Model evaluation",
-    ],
+    description: "Core modelling stack, used across classification, regression and representation learning.",
+    tools: ["Python", "PyTorch", "scikit-learn", "NumPy", "Pandas", "CNNs", "Transformers", "Optuna", "Cross-validation", "Model evaluation"],
   },
-  bio: {
-    title: "Bioinformatics & Biological Data",
-    description:
-      "Domain focus across genomic prediction, neural signals and biological machine learning.",
-    tools: [
-      "SNP marker data",
-      "Genotype-to-phenotype modeling",
-      "Population structure analysis",
-      "Genomic PCA",
-      "IBS relatedness",
-      "EEG/LFP signal analysis",
-      "Variant effect prediction fundamentals",
-      "Genomic language model fundamentals",
-    ],
+  research: {
+    title: "Research focus",
+    description: "The methods at the heart of my PhD, which I am studying and building on now.",
+    tools: ["Self-supervised learning", "Contrastive learning", "Multimodal fusion", "Federated learning", "Label-efficient learning", "Foundation models"],
   },
   data: {
-    title: "Data Engineering & HPC",
-    description:
-      "Processing large datasets and running reproducible experiments on local and HPC environments.",
-    tools: [
-      "High-dimensional data processing",
-      "Memory-mapped datasets",
-      "YAML experiment configs",
-      "SLURM",
-      "Linux",
-      "Bash",
-      "SQL",
-      "Data quality",
-    ],
+    title: "Biomedical & Biological Data",
+    description: "Data types I have worked with in earlier research.",
+    tools: ["Physiological signals (EEG/LFP)", "Signal processing", "Genomic data (SNPs)", "High-dimensional data", "Clustering (UMAP, HDBSCAN)"],
   },
-  software: {
-    title: "Software & Deployment",
-    description:
-      "Tools I use to ship research demos, APIs and interactive ML interfaces.",
-    tools: [
-      "JavaScript",
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
-      "Django REST",
-      "FastAPI",
-      "Streamlit",
-      "Docker",
-      "Git",
-      "CI/CD",
-    ],
+  eng: {
+    title: "Research Engineering",
+    description: "Tooling for reproducible experiments and research demos.",
+    tools: ["Linux", "Bash", "SLURM / HPC", "Git", "Docker", "YAML experiment configs", "SQL", "FastAPI", "Streamlit", "React / Next.js"],
   },
   ai: {
-    title: "NLP, RAG & Responsible AI",
-    description:
-      "Applied AI work with traceable retrieval, local inference and evaluation for reliability.",
-    tools: [
-      "Dense embeddings",
-      "Semantic search",
-      "RAG",
-      "LLaMA-based models",
-      "Ollama",
-      "Factuality checks",
-      "Hallucination risk evaluation",
-      "Ethical AI review",
-    ],
+    title: "Responsible AI",
+    description: "Making medical AI trustworthy, private and explainable.",
+    tools: ["Privacy-preserving ML", "Explainability (Grad-CAM)", "RAG", "Factuality & hallucination evaluation"],
   },
 };
 
 const tabs = [
-  { key: "ml", label: "ML & Deep Learning", icon: <FaBrain /> },
-  { key: "bio", label: "Bio Data", icon: <FaChartLine /> },
-  { key: "data", label: "Data & HPC", icon: <FaServer /> },
-  { key: "software", label: "Software", icon: <FaCode /> },
-  { key: "ai", label: "RAG & AI", icon: <FaCloud /> },
+  { key: "research", label: "Research focus" },
+  { key: "ml", label: "ML & Deep Learning" },
+  { key: "data", label: "Biomedical data" },
+  { key: "eng", label: "Research engineering" },
+  { key: "ai", label: "Responsible AI" },
 ];
 
 const Skills = () => {
-  const [active, setActive] = useState("ml");
+  const [active, setActive] = useState("research");
   const { title, description, tools } = skillData[active];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="mb-10 text-3xl font-bold text-secondary sm:text-4xl">
-        Skills & Tooling
-      </h2>
+    <section id="skills" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16">
+      <p className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-secondary">Toolkit</p>
+      <h2 className="mb-10 text-3xl font-bold text-base-content sm:text-4xl">Skills</h2>
 
       <div className="flex flex-col gap-8 md:flex-row">
-        <div className="flex w-full flex-wrap gap-3 md:w-1/3 md:flex-col md:gap-4">
+        <div className="flex w-full flex-wrap gap-3 md:w-1/3 md:flex-col md:gap-3">
           {tabs.map((tab) => (
             <button
               key={tab.key}
               onClick={() => setActive(tab.key)}
-              className={`flex w-full items-center gap-2 border px-4 py-2 text-left text-sm transition-all ${
+              className={`w-full border px-4 py-2 text-left text-sm font-semibold transition-all ${
                 active === tab.key
-                  ? "bg-secondary text-base-100"
-                  : "border-secondary text-base-content hover:bg-secondary/10"
+                  ? "border-secondary bg-secondary text-base-100"
+                  : "border-secondary/40 text-base-content hover:bg-secondary/10"
               }`}
             >
-              {tab.icon}
-              <span className="font-semibold">{tab.label}</span>
+              {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="w-full space-y-4 border border-secondary bg-base-200 p-6 backdrop-blur-md">
+        <div className="w-full space-y-4 border border-secondary/40 bg-base-200/60 p-6">
           <h3 className="text-xl font-semibold text-base-content">{title}</h3>
-          <p className="text-sm text-base-content/80">{description}</p>
-
+          <p className="text-sm text-base-content/75">{description}</p>
           <div className="flex flex-wrap gap-2 pt-2">
             {tools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-md border border-secondary/50 px-2.5 py-1 text-xs font-medium text-base-content/90"
-              >
+              <span key={tool} className="border border-secondary/40 px-2.5 py-1 text-xs font-medium text-base-content/90">
                 {tool}
               </span>
             ))}
           </div>
-
-          <a
-            href="https://github.com/NouhaylaEnnadri"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center text-sm font-medium text-secondary hover:underline"
-          >
-            <FaGithub className="mr-2" />
-            View my GitHub
-          </a>
         </div>
       </div>
     </section>

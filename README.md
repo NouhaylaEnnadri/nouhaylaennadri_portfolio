@@ -1,10 +1,12 @@
-#  Personal Portfolio – Nouhayla Ennadri
+# Nouhayla En-nadri | Personal website
 
-This is the source code for my personal portfolio website [nouhaylaennadri.vercel.app](https://nouhaylaennadri.vercel.app).  
+Source code for my personal website, [nouhaylaennadri.vercel.app](https://nouhaylaennadri.vercel.app).
+
+I am a PhD student in Artificial Intelligence at Université Euromed de Fès (UEMF), working on federated, self-supervised, multimodal foundation models for early detection and risk stratification in healthcare.
 
 ---
 
-## 🚀 Tech Stack
+## Tech stack
 
 - **Framework:** [Next.js](https://nextjs.org/) (React-based)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) + [DaisyUI](https://daisyui.com/) components  

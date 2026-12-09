@@ -60,11 +60,18 @@ const Navbar = () => {
               notes
             </Link> */}
             <Link
-              href="/soon/comingsoon"
+              href="/#research"
               passHref
               className="text-base-content hover:text-secondary transition-colors duration-200"
             >
-              Projects
+              Research
+            </Link>
+            <Link
+              href="/#publications"
+              passHref
+              className="text-base-content hover:text-secondary transition-colors duration-200"
+            >
+              Publications
             </Link>
 
             <DarkLight className="w-2 h-2" />
@@ -112,12 +119,11 @@ const Navbar = () => {
             >
               Notes
             </Link> */}
-            <Link
-              href="/soon/comingsoon"
-              passHref
-              className="block text-base-content hover:bg-secondary hover:bg-opacity-30 hover:text-secondary transition-colors duration-200 rounded-md px-3 py-2"
-            >
-              Projects
+            <Link href="/#research" passHref onClick={toggleMobileMenu} className="block text-base-content hover:bg-secondary hover:bg-opacity-30 hover:text-secondary transition-colors duration-200 rounded-md px-3 py-2">
+              Research
+            </Link>
+            <Link href="/#publications" passHref onClick={toggleMobileMenu} className="block text-base-content hover:bg-secondary hover:bg-opacity-30 hover:text-secondary transition-colors duration-200 rounded-md px-3 py-2">
+              Publications
             </Link>
             {isCategoriesOpen && (
               <div className="bg-base bg-opacity-70 mt-2 p-4 rounded-lg backdrop-blur-md">

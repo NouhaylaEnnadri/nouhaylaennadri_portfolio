@@ -19,7 +19,12 @@ function MyApp({ Component, pageProps }) {
     <>
       <Layout>
         <Head>
-          <title>Noyl</title>
+          <title>Nouhayla En-nadri | PhD Student in AI for Healthcare</title>
+          <meta
+            name="description"
+            content="Nouhayla En-nadri, PhD student in Artificial Intelligence at Université Euromed de Fès (UEMF). Research on federated, self-supervised, multimodal foundation models for early detection and risk stratification in healthcare."
+          />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
           <link
             rel="icon"
             href={`data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text x="2" y="20" font-size="12" font-family="Arial" fill="black">NOYL</text></svg>`}
@@ -27,7 +32,7 @@ function MyApp({ Component, pageProps }) {
         </Head>
         <Component {...pageProps} />
       </Layout>
-      <Analytics /> {/* ✅ Automatic tracking */}
+      <Analytics />
     </>
   );
 }

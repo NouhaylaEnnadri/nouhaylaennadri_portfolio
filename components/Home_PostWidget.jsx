@@ -49,8 +49,9 @@ const Home_PostWidget = ({ category, slug }) => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 ">
-     <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-10">
-       See What I Have to Say
+      <p className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-secondary">Writing</p>
+      <h2 className="text-3xl sm:text-4xl font-bold text-base-content mb-10">
+        Notes along the way
       </h2>
       {/* ← switch from vertical list to a simple grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

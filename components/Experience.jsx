@@ -2,6 +2,13 @@
 
 const experiences = [
   {
+    title: "PhD Student in Artificial Intelligence - Université Euromed de Fès (UEMF)",
+    date: "2026 - PRESENT - Fez, Morocco",
+    description:
+      "Doctoral research on federated, self-supervised, multimodal foundation models for label-efficient early detection and risk stratification in personalized healthcare.",
+    skills: ["Self-Supervised Learning", "Multimodal Learning", "Federated Learning", "Medical AI"],
+  },
+  {
     title: "Deep Learning Research Intern - CIRAD, UMR AGAP Institut",
     date: "FEB 2026 - AUG 2026 - Montpellier, France",
     description:
@@ -47,11 +54,9 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section className="mx-auto px-6 py-20">
-      <h2 className="relative mb-16 text-4xl font-bold text-secondary">
-        Experience
-        <span className="mt-2 block h-1 w-20 rounded bg-secondary" />
-      </h2>
+    <section id="experience" className="mx-auto scroll-mt-28 px-4 py-16">
+      <p className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-secondary">Background</p>
+      <h2 className="mb-16 text-3xl font-bold text-base-content sm:text-4xl">Path so far</h2>
 
       <div className="relative flex flex-col border-l border-secondary/30 pl-6">
         {experiences.map((item, idx) => (
@@ -79,7 +84,7 @@ export default function Experience() {
                   key={skill}
                   className="rounded-md border border-secondary/40 px-2.5 py-1 text-xs font-medium text-base-content/90"
                 >
-                  #{skill}
+                  {skill}
                 </span>
               ))}
             </div>
